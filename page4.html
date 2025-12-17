@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heart Animation</title>
+<style>
+body { margin:0; padding:0; overflow:hidden; background:black; }
+canvas { display:block; }
+</style>
+</head>
+<body>
+<canvas id="heartCanvas"></canvas>
+<script>
+const canvas = document.getElementById('heartCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let i = 0;
+const total = 600;
+
+function heartX(k){ return 15 * Math.pow(Math.sin(k),3); }
+function heartY(k){ return 12*Math.cos(k)-5*Math.cos(2*k)-2*Math.cos(3*k)-Math.cos(4*k); }
+
+function buildHeart() {
+  if(i >= total){
+    setTimeout(()=>{ window.location.href='page5.html'; }, 1000); // Normal Yes → Page5
+    return;
+  }
+  const k=i*0.1;
+  const x=heartX(k)*15 + canvas.width/2;
+  const y=-heartY(k)*15 + canvas.height/2;
+  ctx.strokeStyle = "#f73487";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(canvas.width/2, canvas.height/2);
+  ctx.lineTo(x,y);
+  ctx.stroke();
+  i++;
+  requestAnimationFrame(buildHeart);
+}
+
+buildHeart();
+</script>
+</body>
+</html>

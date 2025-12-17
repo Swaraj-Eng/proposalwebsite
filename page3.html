@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposal</title>
+<style>
+body { margin:0; min-height:100vh; padding:25px 0; 
+  background:linear-gradient(135deg,#ff9a9e,#fbc2eb,#fad0c4); 
+  display:flex; justify-content:center; align-items:center; font-family:"Georgia",serif; overflow:hidden; 
+}
+.heart { position:absolute; font-size:20px; animation:fall linear infinite; }
+@keyframes fall { from{transform:translateY(-40px);} to{transform:translateY(110vh);} }
+.paper { width:90vw; max-width:420px; max-height:85vh; background:#fffafc; padding:22px; border-radius:16px; 
+  position:relative; display:flex; flex-direction:column; justify-content:space-between; 
+  box-shadow:0 0 18px rgba(255,255,0,0.5),0 0 30px rgba(255,105,180,0.6),0 0 45px rgba(255,0,0,0.4),0 0 55px rgba(0,150,255,0.4); 
+}
+.text { font-size:16px; line-height:1.8; color:#333; white-space:pre-wrap; overflow:auto; }
+.options { display:flex; justify-content:center; margin-top:12px; }
+.options button { margin:0 10px; padding:8px 20px; font-size:18px; border:none; border-radius:12px; cursor:pointer; }
+.yes{ background:green; color:white; }
+.no{ background:red; color:white; }
+.glow{ animation:glow 1s infinite alternate; }
+@keyframes glow{ from{ box-shadow:0 0 10px lime; } to{ box-shadow:0 0 30px lime; } }
+</style>
+</head>
+<body>
+
+<div class="paper">
+  <div class="text" id="message">
+    Hey Radhey,<br>
+    I really like you.<br>
+    Will you be mine?
+  </div>
+
+  <div class="options">
+    <button class="yes" id="yesBtn" onclick="yesClicked()">Yes</button>
+    <button class="no" id="noBtn" onclick="noClicked()">No</button>
+  </div>
+</div>
+
+<script>
+const hearts=["❤️","💙","💖","💛"];
+setInterval(()=>{
+  const h=document.createElement("div"); 
+  h.className="heart"; 
+  h.innerHTML=hearts[Math.floor(Math.random()*hearts.length)]; 
+  h.style.left=Math.random()*100+"vw"; 
+  h.style.top="-30px"; 
+  h.style.animationDuration=(3+Math.random()*2)+"s"; 
+  document.body.appendChild(h); 
+  setTimeout(()=>h.remove(),6000); 
+},220);
+
+let noCount = 0;
+function noClicked(){
+  noCount++;
+  if(noCount === 1){
+    document.getElementById("message").innerHTML = "Fir ek baar soch kar dekho…";
+  }
+  else{
+    document.getElementById("message").innerHTML = "No is not allowed ❌";
+    document.getElementById("noBtn").style.display = "none";
+    document.getElementById("yesBtn").classList.add("glow");
+    localStorage.setItem("forcedYes","true"); // Forced Yes flag
+  }
+}
+
+function yesClicked(){
+  const isForced = localStorage.getItem("forcedYes") === "true";
+  if(isForced){
+    localStorage.removeItem("forcedYes");
+    setTimeout(()=>{ window.location.href='page6.html'; }, 500); // Forced Yes → Page6
+  } else {
+    document.getElementById("message").innerHTML = "You make me happy ❤️";
+    setTimeout(()=>{ window.location.href='page4.html'; }, 1000); // Normal Yes → Page4
+  }
+}
+</script>
+
+</body>
+</html>

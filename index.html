@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hello Radhey</title>
+<style>
+body { margin:0; font-family: Arial,sans-serif; background:#ffccd5; overflow:hidden; height:100vh; display:flex; justify-content:center; align-items:center; animation:bgGlow 3s infinite alternate; }
+@keyframes bgGlow { 0% {background-color:#ffccd5;} 50% {background-color:#ffb3c6;} 100% {background-color:#ffccd5;} }
+.box { background:rgba(255,255,255,0.85); padding:40px; border-radius:20px; text-align:center; box-shadow:0 0 25px hotpink; z-index:10; }
+.box h1 { color:red; margin-bottom:15px; font-size:40px; }
+.message { font-size:28px; margin-bottom:30px; color:#333; }
+.btn { font-size:22px; padding:10px 25px; border:none; border-radius:10px; cursor:pointer; margin:10px; position:relative; }
+.yes { background:green; color:white; box-shadow:0 0 15px lime; animation:glowBtn 1s infinite alternate; }
+.no { background:#ff9999; color:white; position:absolute; }
+@keyframes glowBtn { 0% { box-shadow:0 0 10px lime; } 100% { box-shadow:0 0 25px lime; } }
+.heart { position:absolute; font-size:30px; pointer-events:none; color:red; }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h1>Hello</h1>
+  <div class="message">Hey, are you my Radhey…?</div>
+  <button class="btn yes" onclick="goNext()">Yes</button>
+  <button class="btn no" id="noBtn">No</button>
+</div>
+
+<script>
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerHTML = '❤️';
+  const size = Math.random() * 20 + 20;
+  heart.style.fontSize = size + 'px';
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  heart.style.top = '-50px';
+  document.body.appendChild(heart);
+  let pos = -50;
+  const speed = Math.random() * 4 + 5;
+  const fall = setInterval(() => {
+    if (pos > window.innerHeight) { heart.remove(); clearInterval(fall); } else { pos += speed; heart.style.top = pos + 'px'; }
+  },20);
+}
+setInterval(createHeart,250);
+
+const noBtn = document.getElementById('noBtn');
+noBtn.addEventListener('mouseenter', () => {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 100);
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
+});
+
+function goNext(){ window.location.href='page2.html'; }
+</script>
+
+</body>
+</html>

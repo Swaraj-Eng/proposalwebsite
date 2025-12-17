@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heart Break</title>
+<style>
+body { margin:0; overflow:hidden; background:black; }
+canvas { display:block; }
+</style>
+</head>
+<body>
+<canvas id="heartCanvas"></canvas>
+<script>
+const canvas = document.getElementById("heartCanvas");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+function heartX(k){ return 15 * Math.pow(Math.sin(k),3); }
+function heartY(k){ return 12*Math.cos(k)-5*Math.cos(2*k)-2*Math.cos(3*k)-Math.cos(4*k); }
+
+let i=0, total=600, heartPoints=[], pieces=[];
+
+function buildHeart(){
+  if(i>=total){
+    setTimeout(startBreak,1500); // pause before break
+    return;
+  }
+  const k=i*0.1;
+  const x=heartX(k)*15+canvas.width/2;
+  const y=-heartY(k)*15+canvas.height/2;
+  ctx.strokeStyle="#f73487";
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(canvas.width/2,canvas.height/2);
+  ctx.lineTo(x,y);
+  ctx.stroke();
+  heartPoints.push({x,y});
+  i++;
+  requestAnimationFrame(buildHeart);
+}
+
+function startBreak(){
+  heartPoints.forEach(p=>{
+    pieces.push({ x:p.x, y:p.y, vx:(Math.random()-0.5)*2.5, vy:(Math.random()-0.5)*2.5, life:1 });
+  });
+  heartPoints=[];
+  requestAnimationFrame(breakHeart);
+}
+
+function breakHeart(){
+  ctx.fillStyle="rgba(0,0,0,0.25)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  for(let i=pieces.length-1;i>=0;i--){
+    const p=pieces[i];
+    p.x+=p.vx; p.y+=p.vy; p.vy+=0.04; p.life-=0.006;
+    ctx.fillStyle=`rgba(247,52,135,${p.life})`;
+    ctx.fillRect(p.x,p.y,2,2);
+    if(p.life<=0) pieces.splice(i,1);
+  }
+  if(pieces.length>0) requestAnimationFrame(breakHeart);
+  else window.location.href="page7.html"; // After break → Page7
+}
+
+buildHeart();
+</script>
+</body>
+</html>
